@@ -13,6 +13,7 @@ import Reports from './pages/Reports.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Profile from './pages/Profile.jsx';
 import Premium from './pages/Premium.jsx';
+import Suggestions from './pages/Suggestions.jsx';
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="notifications" element={<Notifications />} />
         <Route path="premium" element={<Premium />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="suggestions" element={<Suggestions />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

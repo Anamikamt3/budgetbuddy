@@ -182,3 +182,12 @@ LOGGING = {
     'handlers': {'console': {'class': 'logging.StreamHandler'}},
     'root': {'handlers': ['console'], 'level': config('LOG_LEVEL', default='INFO')},
 }
+
+
+# ---------- AI suggestions (Groq by default; any OpenAI-style service also works) ----------
+AI_API_KEY = config('AI_API_KEY', default='')                        # empty = AI coach switched off
+AI_API_URL = config('AI_API_URL', default='https://api.groq.com/openai/v1/chat/completions')
+AI_MODEL = config('AI_MODEL', default='openai/gpt-oss-120b')
+AI_DAILY_LIMIT = config('AI_DAILY_LIMIT', default=10, cast=int)      # AI requests per user per day
+AI_TIMEOUT = config('AI_TIMEOUT', default=40, cast=int)              # seconds to wait for the AI
+AI_REASONING_EFFORT = config('AI_REASONING_EFFORT', default='')      # leave empty for Llama models

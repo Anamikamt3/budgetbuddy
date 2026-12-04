@@ -8,6 +8,7 @@ import Avatar from './Avatar.jsx';
 const NAV = [
   { to: '/', label: 'Overview', icon: 'overview', end: true },
   { to: '/analytics', label: 'Analytics', icon: 'analytics' },
+  { to: '/suggestions', label: 'Suggestions', icon: 'sparkle' },
   { to: '/transactions', label: 'Transactions', icon: 'history' },
   { to: '/expenses', label: 'Expenses', icon: 'expenses' },
   { to: '/income', label: 'Income', icon: 'income' },

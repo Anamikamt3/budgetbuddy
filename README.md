@@ -21,6 +21,7 @@ BudgetBuddy is a full-stack budget management application designed to help stude
 - **Notifications** – Budget alerts (80% and over budget), goal milestones, savings reminders, and monthly report notices, shown in the app and sent by email.
 - **Analytics** – Charts for monthly trends, spending by category, daily and weekday spending, income sources, and insights.
 - **Reports and Exports** – Monthly PDF reports, plus Excel reports and CSV export for Premium users.
+- **Smart Suggestions and AI Coach** – Rule-based money tips for everyone, plus personalised AI advice (Grok) for Premium users.
 - **Profile** – Name, email, currency, monthly income, profile photo with click-to-enlarge view, and password change.
 - **Premium User Features** – Free and Premium plans with server-enforced limits for goals, custom categories, analytics range, Excel exports, and CSV exports. An administrator changes a user's plan through the Django admin dashboard.
 - **Responsive UI** – A clean, professional interface that works on desktop and mobile.
@@ -50,6 +51,7 @@ BudgetBuddy is a full-stack budget management application designed to help stude
 - ReportLab (PDF)
 - openpyxl (Excel)
 - Email API (EmailJS or Brevo)
+- Groq API (Smart Suggestion)
 
 ### Testing and DevOps
 

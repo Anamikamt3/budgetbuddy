@@ -10,6 +10,7 @@ from .views import (
     BudgetViewSet, CategoryListCreateView, ExpenseViewSet, IncomeViewSet,
     NotificationViewSet, SavingsGoalViewSet, SummaryView, TransactionListView,
 )
+from .suggestion_views import AiSuggestionsView, SuggestionsView
 
 router = DefaultRouter()
 router.register('expenses', ExpenseViewSet, basename='expense')
@@ -27,4 +28,6 @@ urlpatterns = [
     path('plan/', PlanView.as_view()),
     path('export/transactions/', TransactionsCsvView.as_view()),
     path('', include(router.urls)),
+    path('suggestions/', SuggestionsView.as_view()),
+    path('suggestions/ai/', AiSuggestionsView.as_view()),
 ]

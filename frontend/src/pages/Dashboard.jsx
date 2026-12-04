@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { barClass, currentMonth, formatDate, greetingFor } from '../format.js';
 import useMoney from '../hooks/useMoney.js';
 import usePageTitle from '../hooks/usePageTitle.js';
+import SuggestionsPreview from '../components/SuggestionsPreview.jsx';
 
 const COLORS = ['#2d5bff', '#f2b138', '#16866a', '#e5566d', '#8b6cf0', '#5b6578'];
 
@@ -134,6 +135,7 @@ export default function Dashboard() {
           })}
         </div>
       </section>
+      <SuggestionsPreview />
     </>
   );
 }
