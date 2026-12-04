@@ -43,7 +43,6 @@ def check_budget_alerts(user, any_date):
             continue
         create_once(user, Notification.Type.BUDGET_ALERT, message)
 
-
 def sync_goal(goal):
     """Call this after a savings goal changes.
     Updates is_completed and creates a message at 25, 50, 75 and 100 percent."""

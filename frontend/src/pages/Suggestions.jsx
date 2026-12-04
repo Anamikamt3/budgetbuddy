@@ -66,7 +66,6 @@ export default function Suggestions() {
       setAsking(false);
     }
   }
-
   const info = data ? data.ai : null;
 
   return (

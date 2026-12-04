@@ -13,7 +13,7 @@ BudgetBuddy is a full-stack budget management application designed to help stude
 ## ✨ Features
 
 - **User Authentication** – Registration and login with JWT tokens and automatic token refresh.
-- **Dashboard** – Monthly income, expenses, balance, budget usage, and recent transactions.
+- **Dashboard** – Monthly income, expenses, balance, budget usage, and recent transaction.
 - **Expenses and Income** – Add, edit, delete, and filter records with default and custom categories.
 - **Budget Management** – Overall and per-category monthly budgets with progress bars.
 - **Transaction History** – All income and expenses in one list, grouped by day.
