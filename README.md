@@ -13,6 +13,7 @@ BudgetBuddy is a full-stack budget management application designed to help stude
 ## ✨ Features
 
 - **User Authentication** – Registration and login with JWT tokens and automatic token refresh.
+- **Google Sign-In** – Sign in or sign up with a Google account.
 - **Dashboard** – Monthly income, expenses, balance, budget usage, and recent transaction.
 - **Expenses and Income** – Add, edit, delete, and filter records with default and custom categories.
 - **Budget Management** – Overall and per-category monthly budgets with progress bars.
@@ -231,6 +232,7 @@ http://127.0.0.1:5500
 | Provider API keys | Credentials required by the selected email provider |
 | `PREMIUM_DEMO_UPGRADE` | Demo upgrade button; keep `False` in production |
 | `VITE_API_URL` | Frontend API address, ending in `/api` |
+| `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` | Google sign-in (the same Client ID on the backend and the frontend) |
 
 See `backend/.env.example` for the complete list of environment variables.
 

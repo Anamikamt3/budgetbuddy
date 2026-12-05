@@ -82,6 +82,15 @@ export function AuthProvider({ children }) {
     setUser(me.data);
   }, []);
 
+    const loginWithGoogle = useCallback(async (credential) => {
+    const { data } = await api.post('/auth/google/', { credential });
+    localStorage.setItem('access', data.access);
+    localStorage.setItem('refresh', data.refresh);
+    const me = await api.get('/auth/me/');
+    setUser(me.data);
+    return data.created;        // true when a brand-new account was made
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.clear();
     setUser(null);
@@ -94,6 +103,7 @@ export function AuthProvider({ children }) {
       loading,
       error,
       login,
+      loginWithGoogle,
       logout,
       reload: loadUser,
       refreshUser,
@@ -102,7 +112,7 @@ export function AuthProvider({ children }) {
       currency: profile.currency || 'INR',
       displayName: (profile.full_name || '').trim() || user?.username || '',
     };
-  }, [user, loading, error, login, logout, loadUser, refreshUser]);
+  }, [user, loading, error, login,loginWithGoogle, logout, loadUser, refreshUser]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

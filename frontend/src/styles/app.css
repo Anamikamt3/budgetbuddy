@@ -503,3 +503,11 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 520px; }
 .ai-panel { border: 1px solid rgba(45, 91, 255, 0.25); }
 
 
+/* ---------- Continue with Google ---------- */
+.google-signin { margin-top: 4px; }
+.or-divider {
+  display: flex; align-items: center; gap: 14px; margin: 22px 0 16px;
+  color: var(--muted); font-size: 0.85rem;
+}
+.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.google-button { display: flex; justify-content: center; min-height: 44px; }

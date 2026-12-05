@@ -13,6 +13,10 @@ from .serializers import (
 )
 
 from django.conf import settings
+from rest_framework.permissions import AllowAny
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from .google import unique_username, verify_google_token
 
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
@@ -115,3 +119,46 @@ class DowngradeView(APIView):
         user.role = User.Role.STUDENT
         user.save(update_fields=['role'])
         return Response(UserSerializer(user).data)
+
+
+class GoogleLoginView(APIView):
+    """Sign in or sign up with a Google token.
+    The frontend sends {"credential": "<token from Google>"}; we verify it with Google,
+    find or create the user, and return our own JWT tokens, the same as a normal login."""
+    permission_classes = [AllowAny]
+    authentication_classes = []          # no BudgetBuddy token is needed to sign in
+
+    def post(self, request):
+        credential = request.data.get('credential')
+        if not credential:
+            return Response({'detail': 'No Google credential was sent.'}, status=400)
+
+        try:
+            info = verify_google_token(credential)
+        except Exception:
+            # Fake, expired or foreign token. (400, not 401, so the app does not try to refresh.)
+            return Response({'detail': 'Google sign-in could not be verified. Please try again.'}, status=400)
+
+        email = (info.get('email') or '').strip().lower()
+        if not email or not info.get('email_verified'):
+            return Response({'detail': 'Your Google email address is not verified.'}, status=400)
+
+        user = User.objects.filter(email__iexact=email).first()
+        created = False
+        if user is None:
+            username = unique_username(
+                email, lambda name: User.objects.filter(username__iexact=name).exists())
+            user = User(username=username, email=email)       # role defaults to Student
+            user.set_unusable_password()                      # Google accounts have no password
+            user.save()                                       # the signal creates the profile
+            created = True
+        elif not user.is_active:
+            return Response({'detail': 'This account is disabled.'}, status=403)
+
+        profile, _ = Profile.objects.get_or_create(user=user)
+        if not profile.full_name and info.get('name'):
+            profile.full_name = info['name'][:100]
+            profile.save(update_fields=['full_name'])
+
+        refresh = RefreshToken.for_user(user)
+        return Response({'access': str(refresh.access_token), 'refresh': str(refresh), 'created': created})

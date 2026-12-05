@@ -6,6 +6,7 @@ import PasswordField from '../components/PasswordField.jsx';
 import api, { errorMessage, fieldErrors } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import usePageTitle from '../hooks/usePageTitle.js';
+import GoogleSignIn from '../components/GoogleSignIn.jsx';
 
 // 0 = empty, 1 = weak, 2 = okay, 3 = strong (advice only; the server needs 8+ characters)
 function strengthLevel(value) {
@@ -117,6 +118,7 @@ export default function Register() {
           <span className="btn-label">{loading ? 'Creating account' : 'Create account'}</span>
         </button>
       </form>
+      <GoogleSignIn />
     </AuthLayout>
   );
 }

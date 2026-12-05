@@ -6,6 +6,7 @@ import PasswordField from '../components/PasswordField.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { errorMessage } from '../api.js';
 import usePageTitle from '../hooks/usePageTitle.js';
+import GoogleSignIn from '../components/GoogleSignIn.jsx';
 
 export default function Login() {
   usePageTitle('Log in');
@@ -84,6 +85,7 @@ export default function Login() {
           <span className="btn-label">{loading ? 'Logging in' : 'Log in'}</span>
         </button>
       </form>
+     <GoogleSignIn />
     </AuthLayout>
   );
 }
