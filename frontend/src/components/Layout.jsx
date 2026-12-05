@@ -7,13 +7,13 @@ import Avatar from './Avatar.jsx';
 
 const NAV = [
   { to: '/', label: 'Overview', icon: 'overview', end: true },
-  { to: '/analytics', label: 'Analytics', icon: 'analytics' },
-  { to: '/suggestions', label: 'Suggestions', icon: 'sparkle' },
   { to: '/transactions', label: 'Transactions', icon: 'history' },
   { to: '/expenses', label: 'Expenses', icon: 'expenses' },
   { to: '/income', label: 'Income', icon: 'income' },
   { to: '/budgets', label: 'Budgets', icon: 'budgets' },
   { to: '/goals', label: 'Goals', icon: 'goals' },
+  { to: '/analytics', label: 'Analytics', icon: 'analytics' },
+  { to: '/suggestions', label: 'Suggestions', icon: 'sparkle' },
   { to: '/reports', label: 'Reports', icon: 'reports' },
   { to: '/notifications', label: 'Notifications', icon: 'bell', badge: true },
   { to: '/premium', label: 'Premium', icon: 'star' },

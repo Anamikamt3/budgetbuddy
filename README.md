@@ -59,7 +59,8 @@ BudgetBuddy is a full-stack budget management application designed to help stude
 - Vitest
 - React Testing Library
 - GitHub Actions (Continuous Integration)
-- Render (API and Database)
+- Render (API)
+- Neon (Database)
 - Vercel (Frontend)
 
 ### Tools
@@ -261,9 +262,9 @@ Tests also run automatically through GitHub Actions on every push.
 
 ## 🚀 Deployment
 
-### Backend and Database
+### Backend 
 
-The backend and PostgreSQL database are deployed using Render.
+The backend is deployed using Render.
 
 The backend uses:
 
@@ -271,6 +272,10 @@ The backend uses:
 - WhiteNoise
 - PostgreSQL
 - Environment variables for configuration
+
+### Database 
+
+The database is deployed using Neon.
 
 ### Frontend
 
@@ -300,10 +305,10 @@ BudgetBuddy includes:
 ## ⚠️ Known Limitations
 
 - On the free hosting plan, uploaded profile photos and saved reports are lost when the server restarts.
-- The free database has a limited lifetime and should be backed up.
 - Email notifications depend on the limits of the selected free email service.
 - Premium plans are changed by an administrator.
 - A payment provider would be required for real Premium plan upgrades.
+- The database runs on a free Neon plan, so the first request after a quiet period can be a little slower. Regular backups are kept with `pg_dump`.
 
 ---
 
@@ -315,15 +320,6 @@ BudgetBuddy includes:
 | Milestone 2 – Expenses, income, budgets and dashboard | ✅ Completed |
 | Milestone 3 – Goals, notifications, reports and profile | ✅ Completed |
 | Milestone 4 – Analytics, testing and deployment | ✅ Completed |
-
----
-
-## 🔭 Future Work
-
-- Push notifications and scheduled reminder emails
-- OAuth2 login with Google or GitHub
-- Cloud storage for profile photos and reports
-- Payment integration for Premium plans
 
 ---
 

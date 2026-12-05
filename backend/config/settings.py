@@ -71,7 +71,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # On Render a single DATABASE_URL is provided. On your computer the DB_* values are used.
 DATABASE_URL = config('DATABASE_URL', default='')
 if DATABASE_URL:
-    DATABASES = {'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600)}
+    DATABASES = {'default': dj_database_url.parse(DATABASE_URL, conn_max_age=0)}
 else:
     DATABASES = {
         'default': {
