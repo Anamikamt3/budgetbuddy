@@ -88,7 +88,7 @@ export default function Premium() {
           <p>
             {isPremium
               ? 'Unlimited goals and categories, Excel reports, CSV exports and longer analytics.'
-              : 'Upgrade for unlimited savings goals and categories, Excel reports, CSV exports and a longer analytics trend.'}
+              : 'Upgrade for unlimited savings goals and categories, Excel reports, CSV exports and a longer analytics trend. Contact at budgetbuddy53@gmail.com'}
           </p>
         </div>
 
